@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reviews | Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;min-height:100%;overflow-x:hidden;scroll-behavior:smooth}
+body{
+  font-family:'Playfair Display',serif;
+  color:#f8f4ee;
+  background:#003c22 url("green-background.jpg") center top/cover repeat-y;
+}
+a{color:inherit;text-decoration:none}
+.vignette-top{position:fixed;top:0;left:0;width:100%;height:25%;background:linear-gradient(to bottom,rgba(5,3,1,.85) 0%,rgba(5,3,1,.36) 55%,transparent 100%);z-index:98;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:1;opacity:.035;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");background-size:200px 200px}
+nav{position:fixed;top:0;left:0;width:100%;z-index:99;display:flex;align-items:center;justify-content:space-between;padding:0 36px;height:120px}
+.logo{display:flex;align-items:center;flex-shrink:0}.logo-img{height:120px;width:auto;display:block}
+.nav-links{display:flex;align-items:center;gap:26px;list-style:none}.nav-links a{font-size:15px;letter-spacing:.045em;text-transform:capitalize;color:#f8f4ee;opacity:.92;transition:opacity .3s ease}.nav-links a:hover{opacity:1}
+.btn-commander{font-size:14px;letter-spacing:.04em;color:#0a0804;background:#f0e8d8;border:1px solid #f0e8d8;padding:10px 18px;border-radius:50px;white-space:nowrap;flex-shrink:0}
+.page-shell{position:relative;z-index:2;min-height:100vh;padding:170px 7vw 90px}
+.eyebrow{font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:#e8dcc8;margin-bottom:18px;opacity:.88}.page-title{font-size:clamp(58px,7vw,108px);font-weight:400;line-height:.98;color:#f8f4ee;margin-bottom:26px}.intro{font-size:clamp(18px,1.6vw,25px);line-height:1.55;color:#eadfce;max-width:860px;margin-bottom:54px}.section-title{font-size:clamp(38px,4.2vw,70px);font-weight:400;line-height:1.05;margin-bottom:22px}.soft-line{width:100%;height:1px;background:rgba(248,244,238,.28);margin:34px 0}.cream-card{background:rgba(240,232,216,.08);border:1px solid rgba(240,232,216,.22);backdrop-filter:blur(5px);padding:34px;border-radius:0;color:#f8f4ee}.cream-card h3{font-size:clamp(26px,2.2vw,38px);font-weight:400;margin-bottom:14px}.cream-card p,.cream-card li{font-size:18px;line-height:1.62;color:#eadfce}.two-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}.three-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.image-card{position:relative;min-height:520px;overflow:hidden;background:rgba(0,0,0,.25)}.image-card img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.95) contrast(1.02)}.image-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 55%)}.image-caption{position:absolute;left:28px;right:28px;bottom:26px;z-index:2}.image-caption h3{font-size:34px;font-weight:400}.image-caption p{margin-top:8px;font-size:17px;line-height:1.5;color:#eadfce}.mobile-only{display:none}
+.hamburger-open-btn{display:none}.mobile-menu-page{display:none}
+.footer-spacer{height:20px}.simple-footer{position:relative;z-index:2;padding:0 7vw 58px;color:#e8dcc8;opacity:.82;font-size:14px;letter-spacing:.04em}.simple-footer .soft-line{margin-bottom:26px}
+@media screen and (max-width:1200px) and (min-width:769px){nav{height:105px;padding:0 26px}.logo-img{height:105px}.nav-links{gap:16px}.nav-links a{font-size:13px}.page-shell{padding:150px 6vw 80px}}
+@media screen and (max-width:900px){.two-grid,.three-grid{grid-template-columns:1fr}.image-card{min-height:420px}}
+@media screen and (max-width:768px){
+  .desktop-only,.nav-links,nav .btn-commander{display:none!important}.mobile-only{display:block}.vignette-top{height:170px;background:linear-gradient(to bottom,rgba(5,3,1,.72) 0%,rgba(5,3,1,.35) 55%,transparent 100%)}nav{height:112px;padding:0 20px;align-items:flex-start}.logo-img{height:105px;margin-top:3px}.hamburger-open-btn{display:flex!important;flex-direction:column;justify-content:center;gap:7px;position:fixed;top:26px;right:22px;width:42px;height:42px;background:transparent;border:0;z-index:90000;cursor:pointer}.hamburger-open-btn span{display:block;width:26px;height:2px;background:#f8f4ee;border-radius:2px}.page-shell{padding:138px 24px 78px}.page-title{font-size:58px;margin-bottom:22px}.intro{font-size:18px;margin-bottom:40px}.cream-card{padding:26px}.cream-card p,.cream-card li{font-size:17px}.mobile-menu-page{display:block;position:fixed;inset:0;width:100vw;height:100vh;z-index:80000;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .5s ease,visibility .5s ease;overflow:hidden}.mobile-menu-page.open{opacity:1;visibility:visible;pointer-events:auto}.mobile-menu-page-bg{position:absolute;inset:0;background-color:#e6ddc5;background-image:url("background-finally.jpg");background-size:cover;background-position:center;background-repeat:no-repeat;z-index:0}.mobile-menu-page-header{position:absolute;top:0;left:0;width:100%;height:112px;z-index:2}.mobile-menu-page-logo{position:absolute;left:20px;top:3px;height:105px;width:auto;display:block}.mobile-menu-page-close{position:absolute;top:28px;right:27px;width:40px;height:40px;border:0;background:transparent;color:#003c22;font-family:Arial,sans-serif;font-size:38px;font-weight:300;line-height:1;z-index:3;cursor:pointer}.mobile-menu-page-links{position:fixed;top:46vh;left:50%;transform:translate(-50%,-50%);width:100%;padding:0 22px;text-align:center;z-index:2}.mobile-menu-page-links a{display:block;font-family:'Playfair Display',serif;font-size:44px;font-weight:400;line-height:1.42;color:#003c22;text-decoration:none;white-space:nowrap}.mobile-menu-page-reservations{position:fixed;left:50%;bottom:50px;transform:translateX(-50%);z-index:90001;display:inline-flex;align-items:center;justify-content:center;padding:11px 28px;border-radius:999px;font-family:'Playfair Display',serif;font-size:18px;font-weight:400;line-height:1.2;letter-spacing:0;color:#0a3d24;background:#f5efe4;border:1px solid #f5efe4;text-decoration:none;white-space:nowrap}.global-mobile-commander{position:fixed;left:50%;bottom:50px;transform:translateX(-50%);z-index:100;display:inline-flex;align-items:center;justify-content:center;padding:11px 28px;border-radius:999px;font-size:18px;font-weight:400;line-height:1.2;color:#0a3d24;background:#f5efe4;border:1px solid #f5efe4;text-decoration:none;white-space:nowrap}body.menu-page-open{overflow:hidden!important}.simple-footer{padding:0 24px 44px}.image-caption h3{font-size:30px}}
+@media screen and (max-width:430px){.page-shell{padding:130px 20px 74px}.page-title{font-size:52px}.mobile-menu-page-links a{font-size:40px;line-height:1.46}.cream-card{padding:23px}.global-mobile-commander{bottom:50px}.image-card{min-height:360px}}
+@media screen and (max-width:900px) and (orientation:landscape){.logo-img,.mobile-menu-page-logo{height:78px}.mobile-menu-page-links{top:52vh}.mobile-menu-page-links a{font-size:34px;line-height:1.28}.global-mobile-commander{bottom:24px}.mobile-menu-page-reservations{bottom:24px}.mobile-menu-page-close{top:22px}}
+
+
+.review span{display:block;font-size:18px;letter-spacing:.12em;color:#f0e8d8;margin-bottom:22px}.review p{font-size:22px;line-height:1.5}.review h3{font-size:24px;margin-top:26px;color:#f0e8d8}.press-strip{margin-top:30px;border-top:1px solid rgba(240,232,216,.25);border-bottom:1px solid rgba(240,232,216,.25);display:flex;justify-content:space-between;gap:20px;padding:24px 0;color:#e8dcc8;font-size:22px}@media screen and (max-width:768px){.press-strip{display:grid;grid-template-columns:1fr 1fr;font-size:20px}}
+</style>
+</head>
+<body>
+
+<div class="vignette-top"></div>
+<div class="grain"></div>
+<nav>
+  <a href="index.html" class="logo"><img src="xx1amazonico-logo.png" alt="Amazónico" class="logo-img"></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="amenu.html">Menu</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="tel:0537770777" class="btn-commander">Commander</a>
+  <button class="hamburger-open-btn" type="button" aria-label="Open menu"><span></span><span></span></button>
+</nav>
+<a href="tel:0537770777" class="global-mobile-commander mobile-only">Commander</a>
+<div class="mobile-menu-page" id="mobileMenuPage">
+  <div class="mobile-menu-page-bg"></div>
+  <div class="mobile-menu-page-header">
+    <img src="green-lg.png" alt="Amazónico" class="mobile-menu-page-logo">
+    <button class="mobile-menu-page-close" type="button" aria-label="Close menu">×</button>
+  </div>
+  <div class="mobile-menu-page-links">
+    <a href="amenu.html">Menu</a>
+    <a href="events.html">Events</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="location.html">Location</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="gallery.html">Gallery</a>
+  </div>
+</div>
+  <a href="tel:0537770777" class="mobile-menu-page-reservations">Commander</a>
+</div>
+
+
+<main class="page-shell reviews-page">
+  <div class="eyebrow">Guest words</div>
+  <h1 class="page-title">Reviews</h1>
+  <p class="intro">A quiet section for trust and social proof, designed without disturbing the premium visual identity of the website.</p>
+  <section class="three-grid reviews-grid">
+    <div class="cream-card review"><span>★★★★★</span><p>“A beautiful atmosphere, elegant dishes, and a dining experience that feels special from the first moment.”</p><h3>Guest review</h3></div>
+    <div class="cream-card review"><span>★★★★★</span><p>“The menu is clear, refined, and easy to explore. The visual identity makes the restaurant feel premium.”</p><h3>Guest review</h3></div>
+    <div class="cream-card review"><span>★★★★★</span><p>“Warm service, memorable plates, and a place that works perfectly for intimate evenings.”</p><h3>Guest review</h3></div>
+  </section>
+  <section class="press-strip">
+    <span>Ambiance</span><span>Fine dining</span><span>Italian taste</span><span>Premium mood</span>
+  </section>
+</main>
+
+<footer class="simple-footer"><div class="soft-line"></div><span>Restaurant · Premium dining experience</span></footer>
+
+<script>
+const openBtn=document.querySelector('.hamburger-open-btn');
+const menu=document.getElementById('mobileMenuPage');
+const closeBtn=document.querySelector('.mobile-menu-page-close');
+if(openBtn&&menu&&closeBtn){
+  openBtn.addEventListener('click',()=>{menu.classList.add('open');document.body.classList.add('menu-page-open');});
+  closeBtn.addEventListener('click',()=>{menu.classList.remove('open');document.body.classList.remove('menu-page-open');});
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');document.body.classList.remove('menu-page-open');}));
+}
+</script>
+
+</body>
+</html>

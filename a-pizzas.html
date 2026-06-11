@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizzas Menu</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
+
+<style>
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Playfair Display', serif;
+  color: #111;
+  background-color: #f5efe6;
+  background-image: url("background-finally.jpg");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: repeat-y;
+}
+
+/* =========================
+   TOP VIGNETTE + NAVBAR
+   ========================= */
+.vignette-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 25%;
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 3, 1, 0.45) 0%,
+    rgba(5, 3, 1, 0.20) 45%,
+    rgba(5, 3, 1, 0) 100%
+  );
+  z-index: 98;
+  pointer-events: none;
+}
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 36px;
+  height: 120px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logo-img {
+  height: 120px;
+  width: auto;
+  display: block;
+}
+
+.btn-reservations {
+  font-family: 'Josefin', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: capitalize;
+  color: #0a0804;
+  background: #f0e8d8;
+  border: 1px solid #f0e8d8;
+  padding: 10px 16px;
+  border-radius: 50px;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* =========================
+   PIZZAS PAGE
+   ========================= */
+.pizzas-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 170px 7vw 90px;
+}
+
+.page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(54px, 6vw, 92px);
+  font-weight: 400;
+  color: #111;
+  line-height: 1;
+  margin-bottom: 56px;
+  text-align: left;
+}
+
+.menu-list {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.menu-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 36px;
+  padding: 24px 0 26px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.32);
+}
+
+.menu-item:first-child {
+  border-top: 1px solid rgba(0, 0, 0, 0.32);
+}
+
+.item-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 3.1vw, 48px);
+  font-weight: 400;
+  color: #111;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.item-description {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(16px, 1.25vw, 22px);
+  font-weight: 400;
+  line-height: 1.45;
+  color: #111;
+  max-width: 850px;
+}
+
+.item-price {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 2.7vw, 44px);
+  font-weight: 400;
+  color: #111;
+  line-height: 1.1;
+  white-space: nowrap;
+  align-self: start;
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+/* Medium desktop / laptop */
+@media screen and (max-width: 1200px) and (min-width: 769px) {
+  nav {
+    height: 105px;
+    padding: 0 26px;
+  }
+
+  .logo-img {
+    height: 105px;
+  }
+
+  .pizzas-page {
+    padding: 150px 6vw 80px;
+  }
+
+  .menu-item {
+    column-gap: 28px;
+  }
+}
+
+/* Phones */
+@media screen and (max-width: 768px) {
+  body {
+    background-image: url("background-finally.jpg");
+    background-size: cover;
+    background-position: center top;
+    background-repeat: repeat-y;
+  }
+
+  .vignette-top {
+    height: 170px;
+    background: linear-gradient(
+      to bottom,
+      rgba(5, 3, 1, 0.35) 0%,
+      rgba(5, 3, 1, 0.16) 55%,
+      rgba(5, 3, 1, 0) 100%
+    );
+  }
+
+  nav {
+    height: 112px;
+    padding: 0 20px;
+    align-items: flex-start;
+  }
+
+  .logo-img {
+    height: 105px;
+    margin-top: 3px;
+  }
+
+  .btn-reservations {
+    position: fixed;
+    left: 50%;
+    bottom: 50px;
+    transform: translateX(-50%);
+    z-index: 100;
+    padding: 11px 28px;
+    border-radius: 999px;
+    font-family: 'Josefin', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: #0a3d24;
+    background: #f5efe4;
+    border: 1px solid #f5efe4;
+  }
+
+  .pizzas-page {
+    padding: 135px 24px 120px;
+  }
+
+  .page-title {
+    font-size: 58px;
+    margin-bottom: 38px;
+  }
+
+  .menu-list {
+    max-width: 100%;
+  }
+
+  .menu-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 18px;
+    padding: 20px 0 22px;
+  }
+
+  .item-name {
+    font-size: 34px;
+    margin-bottom: 8px;
+  }
+
+  .item-description {
+    font-size: 17px;
+    line-height: 1.45;
+  }
+
+  .item-price {
+    font-size: 31px;
+  }
+}
+
+/* Small phones */
+@media screen and (max-width: 430px) {
+  nav {
+    height: 112px;
+    padding: 0 20px;
+  }
+
+  .logo-img {
+    height: 105px;
+    margin-top: 3px;
+  }
+
+  .pizzas-page {
+    padding: 128px 20px 118px;
+  }
+
+  .page-title {
+    font-size: 52px;
+    margin-bottom: 34px;
+  }
+
+  .menu-item {
+    column-gap: 14px;
+    padding: 18px 0 20px;
+  }
+
+  .item-name {
+    font-size: 30px;
+  }
+
+  .item-description {
+    font-size: 15.5px;
+  }
+
+  .item-price {
+    font-size: 27px;
+  }
+
+  .btn-reservations {
+    bottom: 50px;
+    font-size: 18px;
+    padding: 11px 28px;
+  }
+}
+
+/* Very small phones */
+@media screen and (max-width: 360px) {
+  .logo-img {
+    height: 94px;
+  }
+
+  .pizzas-page {
+    padding: 118px 17px 112px;
+  }
+
+  .page-title {
+    font-size: 46px;
+  }
+
+  .menu-item {
+    column-gap: 10px;
+  }
+
+  .item-name {
+    font-size: 27px;
+  }
+
+  .item-description {
+    font-size: 14.5px;
+  }
+
+  .item-price {
+    font-size: 24px;
+  }
+}
+
+/* Landscape phones */
+@media screen and (max-width: 900px) and (orientation: landscape) {
+  nav {
+    height: 78px;
+  }
+
+  .logo-img {
+    height: 78px;
+  }
+
+  .pizzas-page {
+    padding-top: 95px;
+  }
+
+  .page-title {
+    font-size: 48px;
+    margin-bottom: 28px;
+  }
+
+  .btn-reservations {
+    bottom: 24px;
+  }
+}
+
+/* =========================================================
+   COMPACT NO-SCROLL VERSION
+   Makes the pizzas menu fit in one screen as much as possible.
+   ========================================================= */
+html,
+body {
+  height: 100%;
+  overflow: hidden !important;
+}
+
+.pizzas-page {
+  height: 100vh !important;
+  min-height: 100vh !important;
+  overflow: hidden !important;
+  padding: 118px 6vw 26px !important;
+}
+
+.page-title {
+  font-size: clamp(34px, 4.2vw, 58px) !important;
+  margin-bottom: 20px !important;
+  line-height: 0.95 !important;
+}
+
+.menu-list {
+  max-width: 1120px !important;
+}
+
+.menu-item {
+  padding: 7px 0 8px !important;
+  column-gap: 24px !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.26) !important;
+}
+
+.menu-item:first-child {
+  border-top: 1px solid rgba(0, 0, 0, 0.26) !important;
+}
+
+.item-name {
+  font-size: clamp(20px, 2vw, 31px) !important;
+  line-height: 1 !important;
+  margin-bottom: 3px !important;
+}
+
+.item-description {
+  font-size: clamp(11px, 0.88vw, 15px) !important;
+  line-height: 1.18 !important;
+  max-width: 880px !important;
+}
+
+.item-price {
+  font-size: clamp(19px, 1.8vw, 29px) !important;
+  line-height: 1 !important;
+}
+
+/* Desktop/laptop compact navbar */
+@media screen and (min-width: 769px) {
+  nav {
+    height: 96px !important;
+    padding: 0 32px !important;
+  }
+
+  .logo-img {
+    height: 96px !important;
+  }
+
+  .btn-reservations {
+    font-size: 12px !important;
+    padding: 9px 15px !important;
+  }
+}
+
+/* Tablets and smaller laptops */
+@media screen and (max-width: 1100px) and (min-width: 769px) {
+  .pizzas-page {
+    padding: 108px 5vw 22px !important;
+  }
+
+  .page-title {
+    font-size: 42px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .menu-item {
+    padding: 6px 0 7px !important;
+  }
+
+  .item-name {
+    font-size: 24px !important;
+  }
+
+  .item-description {
+    font-size: 12.5px !important;
+    line-height: 1.15 !important;
+  }
+
+  .item-price {
+    font-size: 23px !important;
+  }
+}
+
+/* Phones: compact but readable */
+@media screen and (max-width: 768px) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden !important;
+  }
+
+  nav {
+    height: 88px !important;
+    padding: 0 18px !important;
+  }
+
+  .logo-img {
+    height: 86px !important;
+    margin-top: 2px !important;
+  }
+
+  .btn-reservations {
+    bottom: 22px !important;
+    font-size: 13px !important;
+    padding: 8px 20px !important;
+  }
+
+  .pizzas-page {
+    height: 100vh !important;
+    padding: 92px 18px 62px !important;
+  }
+
+  .page-title {
+    font-size: 37px !important;
+    margin-bottom: 14px !important;
+  }
+
+  .menu-item {
+    padding: 5px 0 6px !important;
+    column-gap: 10px !important;
+  }
+
+  .item-name {
+    font-size: 20px !important;
+    margin-bottom: 2px !important;
+  }
+
+  .item-description {
+    font-size: 10.8px !important;
+    line-height: 1.12 !important;
+  }
+
+  .item-price {
+    font-size: 18px !important;
+  }
+}
+
+/* Small phones */
+@media screen and (max-width: 430px) {
+  .pizzas-page {
+    padding: 90px 15px 58px !important;
+  }
+
+  .page-title {
+    font-size: 34px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .menu-item {
+    padding: 4.5px 0 5px !important;
+  }
+
+  .item-name {
+    font-size: 18px !important;
+  }
+
+  .item-description {
+    font-size: 9.8px !important;
+    line-height: 1.1 !important;
+  }
+
+  .item-price {
+    font-size: 16.5px !important;
+  }
+}
+
+/* Very small phones */
+@media screen and (max-width: 360px) {
+  .pizzas-page {
+    padding: 82px 12px 52px !important;
+  }
+
+  .page-title {
+    font-size: 30px !important;
+    margin-bottom: 9px !important;
+  }
+
+  .item-name {
+    font-size: 16.5px !important;
+  }
+
+  .item-description {
+    font-size: 8.9px !important;
+  }
+
+  .item-price {
+    font-size: 15px !important;
+  }
+}
+
+
+/* =========================================================
+   FINAL RESERVATIONS BUTTON EXACT SIZE
+   Same size as the last hamburger menu Reservations button.
+   ========================================================= */
+@media screen and (max-width: 768px) {
+  .btn-reservations {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: 50px !important;
+    transform: translateX(-50%) !important;
+    z-index: 100 !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 11px 28px !important;
+    border-radius: 999px !important;
+
+    font-family: 'Josefin', sans-serif !important;
+    font-size: 18px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+
+    color: #0a3d24 !important;
+    background: #f5efe4 !important;
+    border: 1px solid #f5efe4 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+
+    width: auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+  }
+}
+
+@media screen and (max-width: 430px) {
+  .btn-reservations {
+    bottom: 50px !important;
+    padding: 11px 28px !important;
+    font-size: 18px !important;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .btn-reservations {
+    bottom: 46px !important;
+    padding: 11px 28px !important;
+    font-size: 18px !important;
+  }
+}
+
+
+/* =========================================================
+   NAME UNDERLINE VERSION
+   Removes separators between dishes.
+   Adds underline directly under each big dish name.
+   ========================================================= */
+.menu-item,
+.menu-item:first-child {
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+.item-name {
+  display: inline-block !important;
+  position: relative !important;
+  padding-bottom: 5px !important;
+  margin-bottom: 8px !important;
+}
+
+.item-name::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 1px !important;
+  background: rgba(0, 0, 0, 0.55) !important;
+}
+
+@media screen and (max-width: 768px) {
+  .item-name {
+    padding-bottom: 4px !important;
+    margin-bottom: 6px !important;
+  }
+}
+
+@media screen and (max-width: 430px) {
+  .item-name {
+    padding-bottom: 3px !important;
+    margin-bottom: 5px !important;
+  }
+}
+
+
+/* =========================================================
+   FINAL SMALLER TEXT + BUTTON CLEAR SPACE
+   Makes menu text smaller so Reservations button does not cover items.
+   ========================================================= */
+@media screen and (max-width: 768px) {
+  .pizzas-page {
+    padding: 88px 18px 84px !important;
+  }
+
+  .page-title {
+    font-size: 32px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .menu-item {
+    padding: 3.8px 0 4.5px !important;
+    column-gap: 9px !important;
+  }
+
+  .item-name {
+    font-size: 16.8px !important;
+    line-height: 1 !important;
+    padding-bottom: 3px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .item-description {
+    font-size: 8.9px !important;
+    line-height: 1.08 !important;
+  }
+
+  .item-price {
+    font-size: 15.2px !important;
+    line-height: 1 !important;
+  }
+}
+
+@media screen and (max-width: 430px) {
+  .pizzas-page {
+    padding: 86px 14px 84px !important;
+  }
+
+  .page-title {
+    font-size: 30px !important;
+    margin-bottom: 9px !important;
+  }
+
+  .menu-item {
+    padding: 3.4px 0 4px !important;
+    column-gap: 8px !important;
+  }
+
+  .item-name {
+    font-size: 15.5px !important;
+    padding-bottom: 2.5px !important;
+    margin-bottom: 3.5px !important;
+  }
+
+  .item-description {
+    font-size: 8.2px !important;
+    line-height: 1.06 !important;
+  }
+
+  .item-price {
+    font-size: 14px !important;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .pizzas-page {
+    padding: 78px 11px 82px !important;
+  }
+
+  .page-title {
+    font-size: 27px !important;
+    margin-bottom: 7px !important;
+  }
+
+  .item-name {
+    font-size: 14px !important;
+  }
+
+  .item-description {
+    font-size: 7.4px !important;
+  }
+
+  .item-price {
+    font-size: 12.5px !important;
+  }
+}
+
+
+/* =========================================================
+   FINAL LOGO EXACT SIZE + POSITION FIX
+   Same as the previous menu page logo.
+   Applies to all mobile widths too.
+   ========================================================= */
+
+/* PC / TV */
+@media screen and (min-width: 769px) {
+  nav {
+    height: 120px !important;
+    padding: 0 36px !important;
+  }
+
+  .logo-img {
+    height: 120px !important;
+    width: auto !important;
+    margin-top: 0 !important;
+    display: block !important;
+  }
+}
+
+/* Phones */
+@media screen and (max-width: 768px) {
+  nav {
+    height: 112px !important;
+    padding: 0 20px !important;
+    align-items: flex-start !important;
+  }
+
+  .logo-img {
+    height: 105px !important;
+    width: auto !important;
+    margin-top: 3px !important;
+    display: block !important;
+    max-width: none !important;
+    object-fit: contain !important;
+  }
+}
+
+/* Small phones: keep same size, do NOT shrink */
+@media screen and (max-width: 430px) {
+  nav {
+    height: 112px !important;
+    padding: 0 20px !important;
+  }
+
+  .logo-img {
+    height: 105px !important;
+    width: auto !important;
+    margin-top: 3px !important;
+    max-width: none !important;
+  }
+}
+
+/* Very small phones: keep same size too */
+@media screen and (max-width: 360px) {
+  nav {
+    height: 112px !important;
+    padding: 0 20px !important;
+  }
+
+  .logo-img {
+    height: 105px !important;
+    width: auto !important;
+    margin-top: 3px !important;
+    max-width: none !important;
+  }
+}
+
+
+/* =========================================================
+   MOBILE HAMBURGER MENU FOR PIZZAS PAGE
+   Same final hamburger style, with active underline under Pizzas.
+   ========================================================= */
+.mobile-menu-page,
+.hamburger-open-btn {
+  display: none;
+}
+
+@media screen and (max-width: 768px) {
+  /* hide original mobile bottom reservations while hamburger icon is used */
+  nav .btn-reservations {
+    display: none !important;
+  }
+
+  .hamburger-open-btn {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    position: fixed !important;
+    top: 26px !important;
+    right: 22px !important;
+    width: 42px !important;
+    height: 42px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    outline: 0 !important;
+    z-index: 90000 !important;
+    cursor: pointer !important;
+  }
+
+  .hamburger-open-btn span {
+    display: block !important;
+    width: 26px !important;
+    height: 2px !important;
+    background: #111 !important;
+    border-radius: 2px !important;
+  }
+
+  .mobile-menu-page {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 80000 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: opacity 0.5s ease, visibility 0.5s ease !important;
+    overflow: hidden !important;
+  }
+
+  .mobile-menu-page.open {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  .mobile-menu-page-bg {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background-color: #e6ddc5 !important;
+    background-image: url("background-finally.jpg") !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    z-index: 0 !important;
+  }
+
+  .mobile-menu-page-header {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 112px !important;
+    z-index: 2 !important;
+  }
+
+  .mobile-menu-page-logo {
+    position: absolute !important;
+    left: 20px !important;
+    top: 3px !important;
+    height: 105px !important;
+    width: auto !important;
+    max-width: none !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    object-fit: contain !important;
+  }
+
+  .mobile-menu-page-close {
+    position: absolute !important;
+    top: 28px !important;
+    right: 27px !important;
+    width: 40px !important;
+    height: 40px !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #003c22 !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 38px !important;
+    font-weight: 300 !important;
+    line-height: 1 !important;
+    z-index: 3 !important;
+    cursor: pointer !important;
+  }
+
+  .mobile-menu-page-links {
+    position: fixed !important;
+    top: 46vh !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 100% !important;
+    padding: 0 22px !important;
+    text-align: center !important;
+    z-index: 2 !important;
+  }
+
+  .mobile-menu-page-links a {
+    display: block !important;
+    width: max-content !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    font-family: 'Playfair Display', serif !important;
+    font-size: 48px !important;
+    font-weight: 400 !important;
+    line-height: 1.42 !important;
+    color: #003c22 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+  }
+
+  .mobile-menu-page-links a.active-page {
+    text-decoration: underline !important;
+    text-decoration-thickness: 1px !important;
+    text-underline-offset: 8px !important;
+  }
+
+  .mobile-menu-page-reservations {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: 50px !important;
+    transform: translateX(-50%) !important;
+    z-index: 90001 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 11px 28px !important;
+    border-radius: 999px !important;
+    font-family: 'Josefin', sans-serif !important;
+    font-size: 18px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+    color: #0a3d24 !important;
+    background: #f5efe4 !important;
+    border: 1px solid #f5efe4 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    min-width: 0 !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  body.menu-page-open {
+    overflow: hidden !important;
+  }
+}
+
+@media screen and (max-width: 430px) {
+  .hamburger-open-btn {
+    top: 27px !important;
+    right: 20px !important;
+  }
+
+  .mobile-menu-page-logo {
+    left: 20px !important;
+    top: 3px !important;
+    height: 105px !important;
+  }
+
+  .mobile-menu-page-links a {
+    font-size: 44px !important;
+    line-height: 1.46 !important;
+  }
+
+  .mobile-menu-page-reservations {
+    bottom: 50px !important;
+    font-size: 18px !important;
+    padding: 11px 28px !important;
+  }
+}
+
+@media screen and (max-width: 900px) and (orientation: landscape) {
+  .mobile-menu-page-logo {
+    height: 78px !important;
+  }
+
+  .mobile-menu-page-links {
+    top: 52vh !important;
+  }
+
+  .mobile-menu-page-links a {
+    font-size: 34px !important;
+    line-height: 1.28 !important;
+  }
+
+  .mobile-menu-page-reservations {
+    bottom: 24px !important;
+  }
+
+  .mobile-menu-page-close {
+    top: 22px !important;
+  }
+}
+
+
+/* =========================================================
+   PERMANENT BRAND RULES FOR DISH PAGES
+   Main dish pages logo: green-lg.png
+   Hamburger menu logo: green-lg.png
+   Same vignette, same logo sizes, same Reservations size.
+   ========================================================= */
+
+/* Main navbar logo: dishes pages */
+.logo-img {
+  content: url("green-lg.png") !important;
+}
+
+/* Hamburger logo */
+.mobile-menu-page-logo {
+  content: url("green-lg.png") !important;
+}
+
+/* Desktop / TV exact header */
+@media screen and (min-width: 769px) {
+  .vignette-top {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 25% !important;
+    background: linear-gradient(
+      to bottom,
+      rgba(5, 3, 1, 0.45) 0%,
+      rgba(5, 3, 1, 0.20) 45%,
+      rgba(5, 3, 1, 0) 100%
+    ) !important;
+    z-index: 98 !important;
+    pointer-events: none !important;
+  }
+
+  nav {
+    height: 120px !important;
+    padding: 0 36px !important;
+  }
+
+  .logo-img {
+    height: 120px !important;
+    width: auto !important;
+    margin-top: 0 !important;
+    max-width: none !important;
+    object-fit: contain !important;
+  }
+
+  .btn-reservations {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-family: 'Josefin', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.08em !important;
+    padding: 10px 16px !important;
+    border-radius: 50px !important;
+    color: #0a0804 !important;
+    background: #f0e8d8 !important;
+    border: 1px solid #f0e8d8 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* Mobile exact header */
+@media screen and (max-width: 768px) {
+  .vignette-top {
+    height: 170px !important;
+    background: linear-gradient(
+      to bottom,
+      rgba(5, 3, 1, 0.35) 0%,
+      rgba(5, 3, 1, 0.16) 55%,
+      rgba(5, 3, 1, 0) 100%
+    ) !important;
+    z-index: 98 !important;
+    pointer-events: none !important;
+  }
+
+  nav {
+    height: 112px !important;
+    padding: 0 20px !important;
+    align-items: flex-start !important;
+  }
+
+  .logo-img {
+    height: 105px !important;
+    width: auto !important;
+    margin-top: 3px !important;
+    max-width: none !important;
+    object-fit: contain !important;
+  }
+
+  .mobile-menu-page-logo {
+    position: absolute !important;
+    left: 20px !important;
+    top: 3px !important;
+    height: 105px !important;
+    width: auto !important;
+    max-width: none !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    object-fit: contain !important;
+  }
+
+  .btn-reservations,
+  .mobile-menu-page-reservations {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: 50px !important;
+    transform: translateX(-50%) !important;
+    z-index: 90001 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 11px 28px !important;
+    border-radius: 999px !important;
+    font-family: 'Josefin', sans-serif !important;
+    font-size: 18px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+    color: #0a3d24 !important;
+    background: #f5efe4 !important;
+    border: 1px solid #f5efe4 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    min-width: 0 !important;
+    width: auto !important;
+    height: auto !important;
+  }
+}
+
+/* Small mobile: keep exact same logo and button sizes */
+@media screen and (max-width: 430px) {
+  nav {
+    height: 112px !important;
+    padding: 0 20px !important;
+  }
+
+  .logo-img,
+  .mobile-menu-page-logo {
+    height: 105px !important;
+    width: auto !important;
+    margin-top: 3px !important;
+    max-width: none !important;
+  }
+
+  .mobile-menu-page-logo {
+    left: 20px !important;
+    top: 3px !important;
+  }
+
+  .btn-reservations,
+  .mobile-menu-page-reservations {
+    bottom: 50px !important;
+    padding: 11px 28px !important;
+    font-size: 18px !important;
+  }
+}
+
+
+/* =========================================================
+   FINAL FIX: EXACT LOGOS + RESERVATIONS + HAMBURGER CATEGORIES
+   Main page logo: green-lg.png
+   Hamburger logo: green-lg.png
+   Both logos have same visual size and position.
+   Reservations visible on dish page and inside hamburger.
+   ========================================================= */
+
+/* Force correct image files */
+.logo-img {
+  content: url("green-lg.png") !important;
+}
+
+.mobile-menu-page-logo {
+  content: url("green-lg.png") !important;
+}
+
+/* Desktop / TV header */
+@media screen and (min-width: 769px) {
+  nav {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 120px !important;
+    padding: 0 36px !important;
+    z-index: 99 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  .logo-img {
+    height: 120px !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    object-fit: contain !important;
+  }
+
+  nav .btn-reservations {
+    position: static !important;
+    transform: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 10px 16px !important;
+    border-radius: 50px !important;
+    font-family: 'Josefin', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.08em !important;
+    color: #0a0804 !important;
+    background: #f0e8d8 !important;
+    border: 1px solid #f0e8d8 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+  }
+
+  .hamburger-open-btn {
+    display: none !important;
+  }
+}
+
+/* Mobile header */
+@media screen and (max-width: 768px) {
+  nav {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 112px !important;
+    padding: 0 20px !important;
+    z-index: 99 !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+  }
+
+  .logo-img,
+  .mobile-menu-page-logo {
+    height: 105px !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    object-fit: contain !important;
+  }
+
+  .logo-img {
+    margin-top: 3px !important;
+  }
+
+  .mobile-menu-page-logo {
+    position: absolute !important;
+    left: 20px !important;
+    top: 3px !important;
+  }
+
+  /* Show Reservations on dish page, fixed bottom */
+  nav .btn-reservations {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: 50px !important;
+    transform: translateX(-50%) !important;
+    z-index: 100 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 11px 28px !important;
+    border-radius: 999px !important;
+    font-family: 'Josefin', sans-serif !important;
+    font-size: 18px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+    color: #0a3d24 !important;
+    background: #f5efe4 !important;
+    border: 1px solid #f5efe4 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    min-width: 0 !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  /* Hide page reservation while hamburger is open to avoid double button */
+  body.menu-page-open nav .btn-reservations {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  .mobile-menu-page-reservations {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: 50px !important;
+    transform: translateX(-50%) !important;
+    z-index: 90001 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 11px 28px !important;
+    border-radius: 999px !important;
+    font-family: 'Josefin', sans-serif !important;
+    font-size: 18px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+    color: #0a3d24 !important;
+    background: #f5efe4 !important;
+    border: 1px solid #f5efe4 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    min-width: 0 !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  /* More items in hamburger menu */
+  .mobile-menu-page-links {
+    top: 48vh !important;
+  }
+
+  .mobile-menu-page-links a {
+    display: block !important;
+    width: max-content !important;
+    max-width: calc(100vw - 44px) !important;
+    margin: 0 auto !important;
+    font-size: 34px !important;
+    line-height: 1.28 !important;
+    white-space: nowrap !important;
+  }
+
+  .mobile-menu-page-links a.active-page {
+    text-decoration: underline !important;
+    text-decoration-thickness: 1px !important;
+    text-underline-offset: 7px !important;
+  }
+}
+
+@media screen and (max-width: 430px) {
+  .logo-img,
+  .mobile-menu-page-logo {
+    height: 105px !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+
+  .mobile-menu-page-logo {
+    left: 20px !important;
+    top: 3px !important;
+  }
+
+  nav .btn-reservations,
+  .mobile-menu-page-reservations {
+    bottom: 50px !important;
+    padding: 11px 28px !important;
+    font-size: 18px !important;
+  }
+
+  .mobile-menu-page-links a {
+    font-size: 30px !important;
+    line-height: 1.32 !important;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .mobile-menu-page-links a {
+    font-size: 27px !important;
+    line-height: 1.32 !important;
+  }
+}
+
+
+/* =========================================================
+   HAMBURGER MENU BIG TEXT LIKE FIRST VERSION
+   Makes hamburger links large again.
+   ========================================================= */
+@media screen and (max-width: 768px) {
+  .mobile-menu-page-links {
+    position: fixed !important;
+    top: 48vh !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 100% !important;
+    padding: 0 22px !important;
+    text-align: center !important;
+    z-index: 2 !important;
+  }
+
+  .mobile-menu-page-links a {
+    display: block !important;
+    width: max-content !important;
+    max-width: calc(100vw - 36px) !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    font-family: 'Playfair Display', serif !important;
+    font-size: 48px !important;
+    font-weight: 400 !important;
+    line-height: 1.12 !important;
+    color: #003c22 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+  }
+
+  .mobile-menu-page-links a.active-page {
+    text-decoration: underline !important;
+    text-decoration-thickness: 1px !important;
+    text-underline-offset: 8px !important;
+  }
+}
+
+@media screen and (max-width: 430px) {
+  .mobile-menu-page-links {
+    top: 48vh !important;
+  }
+
+  .mobile-menu-page-links a {
+    font-size: 41px !important;
+    line-height: 1.13 !important;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .mobile-menu-page-links a {
+    font-size: 36px !important;
+    line-height: 1.13 !important;
+  }
+}
+
+
+/* =========================================================
+   FINAL BACKGROUND NAME FIX
+   Page background and hamburger background both use:
+   background-finally.jpg
+   ========================================================= */
+body {
+  background-image: url("background-finally.jpg") !important;
+}
+
+.mobile-menu-page-bg {
+  background-image: url("background-finally.jpg") !important;
+}
+
+
+/* =========================================================
+   HAMBURGER MENU VIGNETTE
+   Adds the same top vignette inside hamburger menu under the logo.
+   ========================================================= */
+@media screen and (max-width: 768px) {
+  .mobile-menu-page::before {
+    content: "" !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 170px !important;
+    background: linear-gradient(
+      to bottom,
+      rgba(5, 3, 1, 0.35) 0%,
+      rgba(5, 3, 1, 0.16) 55%,
+      rgba(5, 3, 1, 0) 100%
+    ) !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+  }
+
+  .mobile-menu-page-header,
+  .mobile-menu-page-links,
+  .mobile-menu-page-reservations {
+    z-index: 2 !important;
+  }
+}
+
+@media screen and (max-width: 430px) {
+  .mobile-menu-page::before {
+    height: 170px !important;
+  }
+}
+
+
+/* =========================================================
+   REAL FINAL FIX: INDEPENDENT MOBILE RESERVATIONS BUTTON
+   This button is outside nav and outside hamburger overlay.
+   It stays visible above everything and never fades.
+   ========================================================= */
+.global-mobile-reservations {
+  display: none;
+}
+
+@media screen and (min-width: 769px) {
+  .global-mobile-reservations {
+    display: none !important;
+  }
+
+  nav .btn-reservations {
+    display: inline-flex !important;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  /* hide navbar reservations on phone to avoid duplicate */
+  nav .btn-reservations {
+    display: none !important;
+  }
+
+  .global-mobile-reservations {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: 50px !important;
+    transform: translateX(-50%) !important;
+    z-index: 300000 !important;
+
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 11px 28px !important;
+    border-radius: 999px !important;
+
+    font-family: 'Josefin', sans-Serif !important;
+    font-size: 18px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+
+    color: #0a3d24 !important;
+    background: #f5efe4 !important;
+    border: 1px solid #f5efe4 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+
+    min-width: 0 !important;
+    width: auto !important;
+    height: auto !important;
+
+    transition: none !important;
+    animation: none !important;
+  }
+
+  body.menu-page-open .global-mobile-reservations {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    z-index: 300000 !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .mobile-menu-page {
+    z-index: 80000 !important;
+  }
+
+  .mobile-menu-page-reservations {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}
+
+@media screen and (max-width: 430px) {
+  .global-mobile-reservations {
+    bottom: 50px !important;
+    padding: 11px 28px !important;
+    font-size: 18px !important;
+  }
+}
+
+@media screen and (max-width: 900px) and (orientation: landscape) {
+  .global-mobile-reservations {
+    bottom: 24px !important;
+  }
+}
+
+
+/* =========================================================
+   FINAL PC ONLY MENU TEXT ALIGNMENT FIX
+   Only affects PC / wide screens.
+   Makes dish text smaller and aligns descriptions under names.
+   ========================================================= */
+@media screen and (min-width: 769px) {
+  .pizzas-page {
+    padding: 110px 6vw 24px !important;
+  }
+
+  .page-title {
+    font-size: clamp(30px, 3.4vw, 46px) !important;
+    line-height: 0.95 !important;
+    margin-bottom: 15px !important;
+    text-align: left !important;
+  }
+
+  .menu-list {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .menu-item {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    column-gap: 24px !important;
+    padding: 5px 0 6px !important;
+    align-items: start !important;
+  }
+
+  .menu-item > div:first-child {
+    width: 100% !important;
+    max-width: none !important;
+    justify-self: start !important;
+    text-align: left !important;
+  }
+
+  .item-name {
+    font-size: clamp(18px, 1.7vw, 26px) !important;
+    line-height: 1 !important;
+    margin-bottom: 4px !important;
+    text-align: left !important;
+  }
+
+  .item-description {
+    font-size: clamp(10px, 0.76vw, 12.5px) !important;
+    line-height: 1.12 !important;
+    max-width: 760px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    text-align: left !important;
+  }
+
+  .item-price {
+    font-size: clamp(18px, 1.55vw, 25px) !important;
+    line-height: 1 !important;
+    text-align: right !important;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="vignette-top"></div>
+
+<nav>
+  <a href="amenu.html" class="logo">
+    <img src="green-lg.png" alt="Logo" class="logo-img">
+  </a>
+
+  <a href="tel:0537770777" class="btn-reservations">Commander</a>
+<button class="hamburger-open-btn" type="button" aria-label="Open menu"><span></span><span></span></button>
+</nav>
+
+<a href="tel:0537770777" class="global-mobile-reservations">Commander</a>
+
+
+<!-- MOBILE HAMBURGER PAGE -->
+<div class="mobile-menu-page" id="mobileMenuPage">
+  <div class="mobile-menu-page-bg"></div>
+
+  <div class="mobile-menu-page-header">
+    <img src="green-lg.png" alt="Logo" class="mobile-menu-page-logo">
+    <button class="mobile-menu-page-close" type="button" aria-label="Close menu">×</button>
+  </div>
+
+  <div class="mobile-menu-page-links">
+    <a href="a-pizzas.html" class="active-page">Pizzas</a>
+    <a href="a-raviolis-ricotta.html">Raviolis &amp; Ricotta</a>
+    <a href="a-plats-principaux.html">Plats principaux</a>
+    <a href="a-entrees.html">Entrées</a>
+    <a href="a-pates.html">Pâtes</a>
+    <a href="a-salades.html">Salades</a>
+    <a href="a-desserts.html">Desserts</a>
+  </div>
+</div>
+
+
+<main class="pizzas-page">
+  <h1 class="page-title">Pizzas</h1>
+
+  <section class="menu-list">
+
+    <article class="menu-item">
+      <div>
+        <h2 class="item-name">Margherita</h2>
+        <p class="item-description">Sauce tomate, mozzarella, basilic.</p>
+      </div>
+      <div class="item-price">39DH</div>
+    </article>
+
+    <article class="menu-item">
+      <div>
+        <h2 class="item-name">Mammargherita</h2>
+        <p class="item-description">Crème parmesan, mozzarella, tomates cerises, stracciatella basilic, crème balsamique, parmesan.</p>
+      </div>
+      <div class="item-price">69DH</div>
+    </article>
+
+    <article class="menu-item">
+      <div>
+        <h2 class="item-name">Tuna</h2>
+        <p class="item-description">Sauce tomate, mozzarella, olives noires, thon, oignons, poivrons.</p>
+      </div>
+      <div class="item-price">69DH</div>
+    </article>
+
+    <article class="menu-item">
+      <div>
+        <h2 class="item-name">La Kefta</h2>
+        <p class="item-description">Sauce tomate, mozzarella, viande hachée, olives noires, poivrons, oignons.</p>
+      </div>
+      <div class="item-price">69DH</div>
+    </article>
+
+    <article class="menu-item">
+      <div>
+        <h2 class="item-name">Calzone</h2>
+        <p class="item-description">Sauce tomate, mozzarella, champignons, jambon, origan.</p>
+      </div>
+      <div class="item-price">65DH</div>
+    </article>
+
+    <article class="menu-item">
+      <div>
+        <h2 class="item-name">Carbonara</h2>
+        <p class="item-description">Crème parmesan, mozzarella, jambon, œuf, parmesan.</p>
+      </div>
+      <div class="item-price">69DH</div>
+    </article>
+
+    <article class="menu-item">
+      <div>
+        <h2 class="item-name">César</h2>
+        <p class="item-description">Crème parmesan, mozzarella, poulet, roquette, salade romaine, tomates cerises, parmesan, sauce césar.</p>
+      </div>
+      <div class="item-price">75DH</div>
+    </article>
+
+    <article class="menu-item">
+      <div>
+        <h2 class="item-name">Mamma Calzone</h2>
+        <p class="item-description">Sauce tomate, mozzarella, jambon, olives noires, basilic, tomates cerises, parmesan, huile d'olive, origan.</p>
+      </div>
+      <div class="item-price">75DH</div>
+    </article>
+
+    <article class="menu-item">
+      <div>
+        <h2 class="item-name">Green Mamma</h2>
+        <p class="item-description">Crème parmesan, mozzarella, roquette, champignons, épinards, avocat, stracciatella, tomates cerises, parmesan.</p>
+      </div>
+      <div class="item-price">79DH</div>
+    </article>
+
+    <article class="menu-item">
+      <div>
+        <h2 class="item-name">Truffly</h2>
+        <p class="item-description">Crème parmesan, mozzarella, champignons, huile de truffe, crème balsamique, parmesan.</p>
+      </div>
+      <div class="item-price">79DH</div>
+    </article>
+
+    <article class="menu-item">
+      <div>
+        <h2 class="item-name">Solo Verdure</h2>
+        <p class="item-description">Crème parmesan, mozzarella, aubergines, courgettes, épinards, champignons, roquette, tomates cerises, parmesan, pesto.</p>
+      </div>
+      <div class="item-price">79DH</div>
+    </article>
+
+  </section>
+</main>
+
+
+<script>
+  (function () {
+    const openButton = document.querySelector(".hamburger-open-btn");
+    const menuPage = document.querySelector("#mobileMenuPage");
+    const closeButton = document.querySelector(".mobile-menu-page-close");
+
+    if (openButton && menuPage && closeButton) {
+      openButton.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        menuPage.classList.add("open");
+        document.body.classList.add("menu-page-open");
+      });
+
+      closeButton.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        menuPage.classList.remove("open");
+        document.body.classList.remove("menu-page-open");
+      });
+    }
+  })();
+</script>
+
+</body>
+</html>
